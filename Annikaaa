@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Best Friend, Annika?</title>
+    <style>
+        body {
+            background-color: #ffb6c1; /* Light pink */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            color: #ff1493; /* Deep pink */
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            position: relative;
+            height: 200px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        #yes {
+            background-color: #ff69b4; /* Hot pink */
+            color: white;
+        }
+        #no {
+            background-color: #dc143c; /* Crimson */
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <h1>Annika, Will You Be My Best Friend?</h1>
+    <div class="buttons">
+        <button id="yes" onclick="alert('Yay! Best friends forever!')">Yes</button>
+        <button id="no">No</button>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const container = document.querySelector('.buttons');
+
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            // Random position within the container, avoiding edges
+            const maxX = containerRect.width - buttonRect.width;
+            const maxY = containerRect.height - buttonRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // Move the button every 1 second
+        setInterval(moveNoButton, 1000);
+
+        // Initial move
+        moveNoButton();
+    </script>
+</body>
+</html>
